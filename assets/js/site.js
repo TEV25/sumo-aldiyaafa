@@ -20,7 +20,7 @@ if(form){
     ];
     const details=(fields.get("details")||"").trim();
     if(details)lines.push("تفاصيل إضافية: "+details);
-    askWA(lines.join("\\n"));
+    askWA(lines.join("\n"));
   });
 }
 })();
