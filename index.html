@@ -71,6 +71,21 @@ footer{background:#0b1d17;color:#c7d0c8;padding:35px 0 20px}.foot{display:flex;j
 <button data-cat="food" data-full="assets/images/marasee.webp"><img src="assets/images/marasee.webp" alt="مراصيع" loading="lazy"><span>المراصيع</span></button>
 <button data-cat="events" data-full="assets/images/lighting.webp"><img src="assets/images/lighting.webp" alt="إضاءة مناسبات" loading="lazy"><span>إضاءة وتجهيزات</span></button>
 <button data-cat="events" data-full="assets/images/serving-table.webp"><img src="assets/images/serving-table.webp" alt="طاولة تقديم" loading="lazy"><span>طاولات التقديم</span></button>
+<button data-cat="food" data-full="assets/images/assida-hasawiya.webp"><img src="assets/images/assida-hasawiya.webp" alt="عصيدة حساوية" loading="lazy"><span>العصيدة الحساوية</span></button>
+<button data-cat="food" data-full="assets/images/assida.webp"><img src="assets/images/assida.webp" alt="عصيدة شعبية" loading="lazy"><span>العصيدة الشعبية</span></button>
+<button data-cat="food" data-full="assets/images/qursan.webp"><img src="assets/images/qursan.webp" alt="قرصان" loading="lazy"><span>القرصان</span></button>
+<button data-cat="food" data-full="assets/images/marqooq.webp"><img src="assets/images/marqooq.webp" alt="مرقوق" loading="lazy"><span>المرقوق</span></button>
+<button data-cat="food" data-full="assets/images/mafruka.webp"><img src="assets/images/mafruka.webp" alt="مفروكة بالسمن والعسل" loading="lazy"><span>المفروكة بالسمن والعسل</span></button>
+<button data-cat="food" data-full="assets/images/basbousa.webp"><img src="assets/images/basbousa.webp" alt="بسبوسة" loading="lazy"><span>البسبوسة</span></button>
+<button data-cat="food" data-full="assets/images/bint-alsahn.webp"><img src="assets/images/bint-alsahn.webp" alt="بنت الصحن" loading="lazy"><span>بنت الصحن</span></button>
+<button data-cat="food" data-full="assets/images/um-ali.webp"><img src="assets/images/um-ali.webp" alt="أم علي" loading="lazy"><span>حلى أم علي</span></button>
+<button data-cat="food" data-full="assets/images/qatayef.webp"><img src="assets/images/qatayef.webp" alt="قطايف بالقشطة" loading="lazy"><span>القطايف المحشية بالقشطة</span></button>
+<button data-cat="food" data-full="assets/images/meat-stew.webp"><img src="assets/images/meat-stew.webp" alt="إدام باللحم" loading="lazy"><span>إدام اللحم</span></button>
+<button data-cat="events" data-full="assets/images/covered-chairs.webp"><img src="assets/images/covered-chairs.webp" alt="كراسي ملبسة" loading="lazy"><span>الكراسي الملبسة</span></button>
+<button data-cat="events" data-full="assets/images/individual-tables.webp"><img src="assets/images/individual-tables.webp" alt="طاولات فردية" loading="lazy"><span>الطاولات الفردية</span></button>
+<button data-cat="events" data-full="assets/images/floor-seating.webp"><img src="assets/images/floor-seating.webp" alt="جلسات وفرشات" loading="lazy"><span>الجلسات والفرشات</span></button>
+<button data-cat="events" data-full="assets/images/desert-cooler.webp"><img src="assets/images/desert-cooler.webp" alt="مكيف صحراوي" loading="lazy"><span>التبريد للمناسبات</span></button>
+<button data-cat="events" data-full="assets/images/dj-setup.webp"><img src="assets/images/dj-setup.webp" alt="تجهيز صوتي" loading="lazy"><span>تجهيزات الصوت والدي جي</span></button>
 </div></div></section>
 <section class="steps"><div class="container"><div class="section-head"><div><span class="eyebrow">كيف نبدأ؟</span><h2>طلب ضيافتكم <em>بخطوات بسيطة</em></h2></div><p>نتواصل معكم لفهم احتياج المناسبة وترتيب التفاصيل المناسبة.</p></div><div class="steps-grid"><div class="step"><b>01</b><h3>أخبرونا عن مناسبتكم</h3><p>نوع المناسبة والمدينة والتاريخ المتوقع.</p></div><div class="step"><b>02</b><h3>حددوا الخدمات المطلوبة</h3><p>اختاروا الضيافة والتجهيزات التي تحتاجونها.</p></div><div class="step"><b>03</b><h3>ننسّق التفاصيل معكم</h3><p>نناقش الترتيبات والتوفر والتفاصيل عبر واتساب.</p></div></div></div></section>
 <section class="contact" id="contact"><div class="container"><div class="section-head"><div><span class="eyebrow">يسعدنا تواصلكم</span><h2>خلّونا نجهّز <em>مناسبتكم معاً</em></h2></div><p>أرسلوا تفاصيل أولية عن المناسبة، وسنفتح لكم محادثة واتساب لإكمال التنسيق.</p></div>
@@ -92,6 +107,6 @@ const modal=document.getElementById("lightbox"),modalImg=document.getElementById
 document.querySelectorAll(".gallery button").forEach(b=>b.addEventListener("click",()=>{modalImg.src=b.dataset.full;modalImg.alt=b.querySelector("span").textContent;modal.classList.add("open")}));
 function closeModal(){modal.classList.remove("open");modalImg.src=""}
 document.getElementById("closeModal").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-document.getElementById("requestForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);const msg=["مرحباً سمو الضيافة، أرغب في طلب خدمة.","الاسم: "+f.get("name"),"رقم التواصل: "+(f.get("phone")||"لم يحدد"),"نوع المناسبة: "+f.get("event"),"التاريخ: "+(f.get("date")||"لم يحدد"),"المدينة: "+(f.get("city")||"لم تحدد"),"الخدمة: "+f.get("service"),"تفاصيل: "+(f.get("details")||"لا توجد")].join("\\n");window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank","noopener")});
+document.getElementById("requestForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);const msg=["مرحباً سمو الضيافة، أرغب في طلب خدمة.","الاسم: "+f.get("name"),"رقم التواصل: "+(f.get("phone")||"لم يحدد"),"نوع المناسبة: "+f.get("event"),"التاريخ: "+(f.get("date")||"لم يحدد"),"المدينة: "+(f.get("city")||"لم تحدد"),"الخدمة: "+f.get("service"),"تفاصيل: "+(f.get("details")||"لا توجد")].join("\n");window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank","noopener")});
 </script>
 </body></html>
