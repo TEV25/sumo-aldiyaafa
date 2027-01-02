@@ -64,6 +64,21 @@ const form=document.getElementById("requestForm");
 if(form){
  const params=new URLSearchParams(location.search),requested=params.get("service"),select=form.elements.namedItem("service");
  if(requested&&select){const option=[...select.options].find(item=>item.value===requested||item.text===requested);if(option)select.value=option.value;}
- form.addEventListener("submit",event=>{event.preventDefault();if(!form.reportValidity())return;const values=new FormData(form),message=["السلام عليكم، أرغب بطلب خدمة من سمو الضيافة.","الاسم: "+(values.get("name")||"غير محدد"),"رقم التواصل: "+(values.get("phone")||"غير محدد"),"نوع المناسبة: "+(values.get("occasion")||"غير محدد"),"التاريخ: "+(values.get("date")||"غير محدد"),"عدد الضيوف: "+(values.get("guests")||"غير محدد"),"الخدمة المطلوبة: "+(values.get("service")||"غير محدد"),"تفاصيل إضافية: "+(values.get("details")||"لا توجد")].join("\n");openWhatsApp(message);});
+ form.addEventListener("submit",event=>{
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const values=new FormData(form);
+  const value=key=>String(values.get(key)||"").trim();
+  const name=value("name"),occasion=value("occasion"),date=value("date"),service=value("service"),details=value("details");
+  const message=[
+   "السلام عليكم، أرغب بطلب خدمة من سمو الضيافة.",
+   "الاسم: "+(name||"غير محدد"),
+   "نوع المناسبة: "+(occasion||"غير محدد"),
+   "التاريخ المتوقع: "+(date||"غير محدد"),
+   "الخدمة المطلوبة: "+(service||"غير محدد"),
+   ...(details?["تفاصيل إضافية: "+details]:[])
+  ].join("\n");
+  openWhatsApp(message);
+ });
 }
 })();
