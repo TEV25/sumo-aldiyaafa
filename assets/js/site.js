@@ -42,6 +42,9 @@ document.querySelectorAll("[data-catalog]").forEach(section=>{
 const drinks=document.querySelector("[data-beverages]");
 if(drinks){
  const cards=[...drinks.querySelectorAll("[data-beverage-card]")],filters=[...drinks.querySelectorAll("[data-beverage-filter]")],search=drinks.querySelector("[data-beverage-search]"),counter=drinks.querySelector("[data-beverage-count]"),empty=drinks.querySelector("[data-beverage-empty]");
+ const beverageTotals={all:cards.length,hot:cards.filter(card=>card.dataset.category==="hot").length,cold:cards.filter(card=>card.dataset.category==="cold").length};
+ document.querySelectorAll("[data-beverage-total]").forEach(node=>{node.textContent=beverageTotals[node.dataset.beverageTotal]??0;});
+ drinks.querySelectorAll("[data-beverage-filter-count]").forEach(node=>{node.textContent=beverageTotals[node.dataset.beverageFilterCount]??0;});
  let group="all",query="";
  const paint=()=>{let count=0;cards.forEach(card=>{const visible=(group==="all"||card.dataset.category===group)&&(!query||normalize(card.dataset.search).includes(normalize(query)));card.hidden=!visible;if(visible)count++;});if(counter)counter.textContent=count+" مشروباً";if(empty)empty.hidden=count>0;};
  filters.forEach(button=>button.addEventListener("click",()=>{group=button.dataset.beverageFilter;filters.forEach(item=>item.classList.toggle("active",item===button));paint();}));
