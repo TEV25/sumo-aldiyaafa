@@ -152,3 +152,51 @@ body.light-theme .theme-toggle,body.light-theme .menu-toggle{color:#8a6218;borde
  .hero-stats strong{font-size:22px}
  .hero-stats span{font-size:14px;line-height:1.6}
 }
+/* Hospitality showcase slider and gallery */
+.showcase-section,.home-showcase-section{padding-top:30px}
+.showcase-wrap{position:relative;width:100%;max-width:1080px;margin:0 auto;overflow:hidden;border:1px solid #a9853e;border-radius:22px;background:#08170f;box-shadow:0 18px 42px #0003}
+.showcase-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#08170f;touch-action:pan-y}
+.showcase-slide{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:#08170f;cursor:zoom-in}
+.showcase-slide[hidden]{display:none}
+.showcase-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.showcase-slide:focus-visible{outline:3px solid #d6b66e;outline-offset:-5px}
+.showcase-arrow{position:absolute;z-index:2;top:50%;display:grid;place-items:center;width:48px;height:48px;transform:translateY(-50%);border:1px solid #d7b86d;border-radius:50%;background:#0b1a14eF;color:#f7edda;box-shadow:0 3px 14px #0006;cursor:pointer;transition:background .2s,transform .2s}
+.showcase-arrow:hover{background:#8a6218;color:#fff;transform:translateY(-50%) scale(1.05)}
+.showcase-arrow svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.showcase-prev{right:18px}.showcase-next{left:18px}
+.showcase-controls-bar{display:flex;align-items:center;gap:15px;padding:14px 17px;background:#0b1a14;color:#f4ead8}
+.showcase-progress-track{position:relative;flex:1;height:5px;overflow:hidden;border-radius:99px;background:#ffffff32}
+.showcase-progress-track>span{display:block;width:6.6667%;height:100%;border-radius:99px;background:linear-gradient(90deg,#8a6218,#e0c27a);transition:width .35s ease}
+.showcase-counter{display:inline-flex;align-items:center;justify-content:center;min-width:66px;padding:5px 10px;border:1px solid #b58d43;border-radius:99px;background:#14241c;color:#fff5df;font-size:15px;font-weight:800;letter-spacing:.04em}
+.home-showcase-wrap{max-width:980px}
+.gallery-showcase-section{padding-top:34px}
+.gallery-showcase-section .results-line{margin-top:18px}
+.showcase-grid .gallery-card{border-radius:15px;background:#102319}
+.showcase-grid .gallery-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.showcase-grid .gallery-card span{padding:11px 12px}
+.modal-dialog{padding:14px 14px 12px}
+.modal-nav{position:absolute;z-index:3;top:44%;display:grid;place-items:center;width:46px;height:46px;border:1px solid #d7b86d;border-radius:50%;background:#0b1a14f2;color:#fff5df;font:700 32px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 3px 14px #0007}
+.modal-nav[hidden]{display:none}
+.modal-prev{left:22px}.modal-next{right:22px}
+.modal-nav:hover{background:#8a6218}
+.modal-counter{display:block;margin:4px 4px 0;text-align:center;color:var(--gold-light);font-size:14px;font-weight:800}
+body.light-theme .showcase-wrap{border-color:#8a6218;box-shadow:0 16px 38px #26322220}
+body.light-theme .showcase-arrow{background:#14241c;color:#fff5df;border-color:#8a6218}
+body.light-theme .showcase-arrow:hover,body.light-theme .modal-nav:hover{background:#8a6218;color:#fff}
+body.light-theme .showcase-controls-bar{background:#14241c;color:#fff5df}
+body.light-theme .showcase-counter{background:#14241c;color:#fff5df;border-color:#c49a4d}
+body.light-theme .showcase-progress-track{background:#ffffff40}
+body.light-theme .showcase-grid .gallery-card{background:#fffdf8;border-color:#aeb9ad;color:#14241c}
+body.light-theme .modal-nav{background:#14241c;color:#fff5df;border-color:#c49a4d}
+@media(max-width:700px){
+ .showcase-wrap{border-radius:16px}
+ .showcase-frame{aspect-ratio:4/3}
+ .showcase-arrow{width:42px;height:42px}
+ .showcase-prev{right:10px}.showcase-next{left:10px}
+ .showcase-controls-bar{padding:11px 12px;gap:10px}
+ .showcase-counter{min-width:62px;font-size:14px}
+ .showcase-grid .gallery-card img{aspect-ratio:1/1}
+ .modal-nav{top:41%;width:42px;height:42px}
+ .modal-prev{left:17px}.modal-next{right:17px}
+}
+@media(prefers-reduced-motion:reduce){.showcase-progress-track>span,.showcase-arrow{transition:none}}
